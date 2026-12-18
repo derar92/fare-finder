@@ -15,8 +15,7 @@ function isoMinutes(s) {
 }
 
 async function cashFares({ from, to, date, pax, cabin }) {
-  const token = process.env.DUFFEL_TOKEN;
-  if (!token) return { error: 'DUFFEL_TOKEN is not set', items: [] };
+const token = globalThis.Netlify?.env?.get('DUFFEL_TOKEN') || process.env.DUFFEL_TOKEN;  if (!token) return { error: 'DUFFEL_TOKEN is not set', items: [] };
   const res = await fetch('https://api.duffel.com/air/offer_requests?return_offers=true', {
     method: 'POST',
     headers: {
@@ -57,7 +56,7 @@ async function cashFares({ from, to, date, pax, cabin }) {
 }
 
 async function awardSeats({ from, to, date, cabin }) {
-  const key = process.env.SEATS_AERO_KEY;
+ const key = globalThis.Netlify?.env?.get('SEATS_AERO_KEY') || process.env.SEATS_AERO_KEY;
   if (!key) return { error: 'SEATS_AERO_KEY is not set', items: [] };
   const q = new URLSearchParams({
     origin_airport: from,
