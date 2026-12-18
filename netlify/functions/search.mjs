@@ -118,6 +118,6 @@ export default async (req) => {
   ]);
   return Response.json(
     { live: true, cash: cash.items, awards: awards.items, errors: [cash.error, awards.error].filter(Boolean) },
-    { headers: { 'Cache-Control': 'public, max-age=600' } }
+    { headers: { 'Cache-Control': 'no-store' } }
   );
 };
