@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fare Finder</title>
+<meta name="claude:search" content="Fare Finder is a flight deal website that compares paying cash against using credit card points and airline miles. You pick airports, a date on a calendar, stops and your points balances, and it ranks nonstop, 1-stop and 2-stop options and explains the best deal. It also has a points value calculator and a transfer partner chart. Deep green and white travel design, like a points-and-miles search tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#10201c,#e8efe9);--soft:light-dark(#4a5b56,#a8b8b2);--line:light-dark(#dfe6e3,#25332f);--card:light-dark(#f4f7f5,#17211e);--g:#00463c;--lime:#e6f5c8;--coral:light-dark(#c8402c,#ff7a66);--acc:light-dark(#00664f,#8fe0b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--g);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Inter Tight",sans-serif;color:#fff;text-decoration:none}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}
+.nav nav a{color:var(--lime);text-decoration:none;font-weight:500}
+.nav nav a:hover{text-decoration:underline}
+.hero{padding:28px 0 40px;display:grid;gap:24px}
+.hero h1{font-size:clamp(34px,5.4vw,52px);max-width:20ch}
+.hero p{margin:0;color:var(--lime);max-width:56ch;font-size:17px}
+.form{background:#fff;color:#10201c;border-radius:20px;padding:20px;display:grid;gap:16px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.f{display:grid;gap:6px;position:relative}
+.f label,.lbl{font-size:13px;font-weight:600;color:#3d4f4a}
+.f input,.f select{height:48px;border:1px solid #c5d1cc;border-radius:12px;padding:0 12px;background:#fff;color:#10201c;width:100%}
+.ap{position:absolute;top:100%;left:0;right:0;z-index:20;background:#fff;border:1px solid #c5d1cc;border-radius:12px;margin-top:4px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.ap button{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;padding:6px 12px;border:0;border-bottom:1px solid #eef2f0;background:#fff;color:#10201c;text-align:left}
+.ap button:hover,.ap button.on{background:#e6f5c8}
+.ap b{font:700 15px "Inter Tight",sans-serif;color:var(--g);width:40px;flex:none}
+.ap small{display:block;color:#4a5b56;font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{height:44px;padding:0 16px;border-radius:22px;border:1px solid #c5d1cc;background:#fff;color:#10201c;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.wallet{display:grid;gap:10px;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.go{height:56px;border:0;border-radius:14px;background:#ff6f59;color:#10201c;font:700 18px "Inter Tight",sans-serif}
+.go:hover{background:#ff8a78}
+details.more summary{cursor:pointer;font-weight:600;color:var(--g);min-height:44px;display:flex;align-items:center}
+</style>
+<header class="top">
+<div class="wrap">
+<div class="nav">
+<a class="logo" href="#search"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e6f5c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Fare Finder</a>
+<nav aria-label="Main"><a href="#results">Results</a><a href="#how">How it works</a><a href="#calc">Point value</a><a href="#partners">Transfer partners</a></nav>
+</div>
+<section class="hero" id="search">
+<div style="display:grid;gap:12px">
+<h1>Cash or points? See the cheaper way to fly.</h1>
+<p>We compare nonstop, 1-stop and 2-stop flights. We price each one in cash and in points. Then we tell you which to book and why.</p>
+<p style="font-size:15px">Search <span id="apCount">7,700+</span> airports in every country.</p>
+</div>
+<form class="form" id="form" autocomplete="off">
+<div class="row">
+<div class="f"><label for="from">From</label><input id="from" placeholder="City or airport code" aria-autocomplete="list"><div class="ap" id="fromList" hidden></div></div>
+<div class="f"><label for="to">To</label><input id="to" placeholder="City or airport code" aria-autocomplete="list"><div class="ap" id="toList" hidden></div></div>
+<div class="f"><label for="date">Date</label><input id="date" type="date"></div>
+<div class="f"><label for="pax">Travelers</label><select id="pax"><option value="1">1 adult</option><option value="2">2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option></select></div>
+<div class="f"><label for="cabin">Cabin</label><select id="cabin"><option value="eco">Economy</option><option value="prem">Premium economy</option><option value="biz">Business</option></select></div>
+</div>
+<div style="display:grid;gap:8px"><span class="lbl" id="stopsLbl">Stops</span><div class="chips" id="stops" role="group" aria-labelledby="stopsLbl"></div></div>
+<details class="more" open>
+<summary>Your points and miles</summary>
+<div class="wallet" style="margin-top:8px">
+<div class="f"><label for="w_chase">Chase Ultimate Rewards</label><input id="w_chase" type="number" min="0" step="1000" value="45000" inputmode="numeric"></div>
+<div class="f"><label for="w_amex">Amex Membership Rewards</label><input id="w_amex" type="number" min="0" step="1000" value="80000" inputmode="numeric"></div>
+<div class="f"><label for="w_citi">Citi ThankYou</label><input id="w_citi" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+<div class="f"><label for="w_cap1">Capital One Miles</label><input id="w_cap1" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+<div class="f"><label for="w_aa">American AAdvantage</label><input id="w_aa" type="number" min="0" step="1000" value="12000" inputmode="numeric"></div>
+<div class="f"><label for="w_ua">United MileagePlus</label><input id="w_ua" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+<div class="f"><label for="w_dl">Delta SkyMiles</label><input id="w_dl" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+<div class="f"><label for="val">I value my points at</label><select id="val"><option value="1">1.0¢ each</option><option value="1.25">1.25¢ each</option><option value="1.5" selected>1.5¢ each</option><option value="2">2.0¢ each</option></select></div>
+</div>
+</details>
+<button class="go" type="submit">Find the cheapest way</button>
+</form>
+</section>
+</div>
+</header>
+
+<style>
+.res{padding:44px 0}
+.demo{background:light-dark(#fff3e0,#3a2a12);color:light-dark(#6b3a00,#ffd9a0);border-radius:12px;padding:10px 14px;font-size:14px;margin:12px 0 20px}
+.best{background:var(--g);color:#fff;border-radius:22px;padding:24px;display:grid;gap:18px}
+.best .tag{justify-self:start;background:var(--lime);color:var(--g);font-weight:700;font-size:13px;padding:4px 12px;border-radius:12px}
+.best h3{font-size:clamp(24px,3.4vw,34px)}
+.figs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.figs div{background:rgba(255,255,255,.1);border-radius:14px;padding:12px}
+.figs span{display:block;font-size:13px;color:var(--lime)}
+.figs b{font:700 24px "Inter Tight",sans-serif}
+.why{color:#f2f8ee;max-width:70ch;margin:0}
+.steps{margin:0;padding-left:22px;display:grid;gap:4px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:28px 0 14px}
+.tabs{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:12px}
+.tabs button{height:44px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--bg);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.list{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.opt.top1{border:2px solid var(--acc)}
+.opt h4{margin:0;font-size:16px}
+.opt .sub{color:var(--soft);font-size:14px}
+.opt .pr{text-align:right;font:700 18px "Inter Tight",sans-serif}
+.opt .pr small{display:block;font:500 13px Inter,sans-serif;color:var(--soft)}
+.opt .meta{grid-column:1/-1;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;font-size:14px}
+.pill{padding:3px 10px;border-radius:10px;font-size:13px;font-weight:600}
+.p-good{background:light-dark(#dff3e6,#173a2b);color:light-dark(#0b5a36,#9be3bd)}
+.p-ok{background:light-dark(#fdf1d6,#3a2f12);color:light-dark(#6b4a00,#f5d48a)}
+.p-cash{background:var(--card);color:var(--ink)}
+.warn{color:var(--coral);font-size:14px}
+.trueb{height:6px;border-radius:3px;background:var(--acc)}
+</style>
+<main>
+<section class="res" id="results">
+<div class="wrap">
+<h2 style="font-size:clamp(28px,4vw,40px)" id="resTitle">Your best deal</h2>
+<div class="demo" id="demo">Demo prices. They are made up from flight distance, not live fares. Live prices come once the cash and points data feeds are connected.</div>
+<div class="best" id="best"></div>
+<div class="bar">
+<div class="tabs" id="mode" role="group" aria-label="Show"></div>
+<div style="color:var(--soft);font-size:14px" id="count"></div>
+</div>
+<div class="list" id="list"></div>
+</div>
+</section>
+
+<style>
+.how{background:var(--card);padding:48px 0}
+.how ol{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.how li{background:var(--bg);border-radius:16px;padding:18px;display:grid;gap:6px;align-content:start}
+.how li b{font:700 18px "Inter Tight",sans-serif}
+.how li span{color:var(--soft)}
+.rule{margin-top:24px;display:grid;gap:8px;max-width:760px}
+.rule div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.rule i{display:block;height:14px;border-radius:7px}
+</style>
+<section class="how" id="how">
+<div class="wrap">
+<h2 style="font-size:clamp(28px,4vw,40px)">How we pick the winner</h2>
+<ol>
+<li><b>1. Find every flight</b><span>Nonstop, 1 stop and 2 stops, for your date and cabin.</span></li>
+<li><b>2. Price it two ways</b><span>The cash fare, and the points price plus taxes in each mileage program.</span></li>
+<li><b>3. Check your wallet</b><span>Do you have the miles, or bank points that transfer to that program?</span></li>
+<li><b>4. Work out the true cost</b><span>Taxes plus points, valued at your rate. Cash is just cash.</span></li>
+<li><b>5. Pick the lowest</b><span>The cheapest true cost wins. Fewer stops break a tie.</span></li>
+</ol>
+<div class="rule" aria-label="Point value guide">
+<div><span>Under 1.2¢</span><i style="width:30%;background:var(--coral)"></i></div>
+<div><span>1.2¢ to 1.5¢</span><i style="width:55%;background:#e0a526"></i></div>
+<div><span>Over 1.5¢</span><i style="width:90%;background:var(--acc)"></i></div>
+<p style="margin:4px 0 0;color:var(--soft)">Under 1.2¢ a point: pay cash and save your points. Over 1.5¢: use points.</p>
+</div>
+</div>
+</section>
+
+<style>
+.calc{padding:48px 0}
+.cgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px;align-items:start}
+.cin{display:grid;gap:12px}
+.cin .f input{border-color:var(--line);background:var(--bg);color:var(--ink)}
+.cin .f label{color:var(--soft)}
+.cout{background:var(--g);color:#fff;border-radius:20px;padding:22px;display:grid;gap:8px}
+.cout b{font:700 52px/1 "Inter Tight",sans-serif}
+.cout p{margin:0;color:var(--lime)}
+</style>
+<section class="calc" id="calc">
+<div class="wrap">
+<h2 style="font-size:clamp(28px,4vw,40px)">Is this points deal worth it?</h2>
+<p style="color:var(--soft);max-width:60ch">Found a fare yourself? Type in the numbers. We'll tell you the value of each point.</p>
+<div class="cgrid">
+<div class="cin">
+<div class="f"><label for="c_cash">Cash price of the ticket ($)</label><input id="c_cash" type="number" min="0" value="742" inputmode="decimal"></div>
+<div class="f"><label for="c_pts">Points needed</label><input id="c_pts" type="number" min="0" value="30000" inputmode="numeric"></div>
+<div class="f"><label for="c_tax">Taxes and fees on the points ticket ($)</label><input id="c_tax" type="number" min="0" value="6" inputmode="decimal"></div>
+</div>
+<div class="cout" aria-live="polite"><span>Each point is worth</span><b id="c_out"></b><p id="c_say"></p></div>
+</div>
+</div>
+</section>
+
+<style>
+.partners{background:var(--card);padding:48px 0}
+table{border-collapse:collapse;width:100%;min-width:640px;background:var(--bg);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center;font-size:15px}
+th:first-child,td:first-child{text-align:left}
+td.y{color:var(--acc);font-weight:700}
+td.n{color:var(--soft)}
+footer{background:var(--g);color:var(--lime);padding:28px 0;font-size:14px}
+</style>
+<section class="partners" id="partners">
+<div class="wrap">
+<h2 style="font-size:clamp(28px,4vw,40px)">Where your bank points can go</h2>
+<p style="color:var(--soft);max-width:60ch">Most bank points move to airline programs one to one. Partners change, so check your bank before you transfer. Transfers usually can't be undone.</p>
+<div class="scroll"><table id="ptable"></table></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Fare Finder · demo version. Prices shown are estimates for testing, not live fares.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let AP=`MIA|Miami|USA|Miami International|25.79|-80.29
+FLL|Fort Lauderdale|USA|Fort Lauderdale-Hollywood|26.07|-80.15
+MCO|Orlando|USA|Orlando International|28.43|-81.31
+TPA|Tampa|USA|Tampa International|27.98|-82.53
+MLB|Melbourne|USA|Melbourne Orlando International|28.10|-80.65
+JFK|New York|USA|John F. Kennedy|40.64|-73.78
+EWR|Newark|USA|Newark Liberty|40.69|-74.17
+LGA|New York|USA|LaGuardia|40.78|-73.87
+BOS|Boston|USA|Logan International|42.36|-71.01
+IAD|Washington|USA|Dulles International|38.95|-77.46
+ATL|Atlanta|USA|Hartsfield-Jackson|33.64|-84.43
+ORD|Chicago|USA|O'Hare International|41.98|-87.90
+DFW|Dallas|USA|Dallas/Fort Worth|32.90|-97.04
+IAH|Houston|USA|George Bush Intercontinental|29.98|-95.34
+DEN|Denver|USA|Denver International|39.86|-104.67
+PHX|Phoenix|USA|Sky Harbor|33.43|-112.01
+LAS|Las Vegas|USA|Harry Reid International|36.08|-115.15
+LAX|Los Angeles|USA|Los Angeles International|33.94|-118.41
+SFO|San Francisco|USA|San Francisco International|37.62|-122.38
+SEA|Seattle|USA|Seattle-Tacoma|47.45|-122.31
+HNL|Honolulu|USA|Daniel K. Inouye|21.32|-157.92
+YYZ|Toronto|Canada|Pearson International|43.68|-79.63
+YUL|Montreal|Canada|Trudeau International|45.47|-73.74
+YVR|Vancouver|Canada|Vancouver International|49.19|-123.18
+MEX|Mexico City|Mexico|Benito Juárez|19.44|-99.07
+CUN|Cancún|Mexico|Cancún International|21.04|-86.87
+SJU|San Juan|Puerto Rico|Luis Muñoz Marín|18.44|-66.00
+PUJ|Punta Cana|Dominican Republic|Punta Cana International|18.57|-68.36
+SDQ|Santo Domingo|Dominican Republic|Las Américas|18.43|-69.67
+KIN|Kingston|Jamaica|Norman Manley|17.94|-76.79
+BOG|Bogotá|Colombia|El Dorado|4.70|-74.15
+LIM|Lima|Peru|Jorge Chávez|-12.02|-77.11
+GRU|São Paulo|Brazil|Guarulhos|-23.43|-46.47
+GIG|Rio de Janeiro|Brazil|Galeão|-22.81|-43.25
+EZE|Buenos Aires|Argentina|Ezeiza|-34.82|-58.54
+SCL|Santiago|Chile|Arturo Merino Benítez|-33.39|-70.79
+LHR|London|UK|Heathrow|51.47|-0.45
+LGW|London|UK|Gatwick|51.15|-0.19
+MAN|Manchester|UK|Manchester Airport|53.35|-2.27
+DUB|Dublin|Ireland|Dublin Airport|53.42|-6.27
+CDG|Paris|France|Charles de Gaulle|49.01|2.55
+AMS|Amsterdam|Netherlands|Schiphol|52.31|4.76
+FRA|Frankfurt|Germany|Frankfurt Airport|50.04|8.56
+MUC|Munich|Germany|Munich Airport|48.35|11.79
+MAD|Madrid|Spain|Barajas|40.49|-3.57
+BCN|Barcelona|Spain|El Prat|41.30|2.08
+LIS|Lisbon|Portugal|Humberto Delgado|38.77|-9.13
+FCO|Rome|Italy|Fiumicino|41.80|12.25
+MXP|Milan|Italy|Malpensa|45.63|8.72
+ZRH|Zurich|Switzerland|Zurich Airport|47.46|8.55
+IST|Istanbul|Turkey|Istanbul Airport|41.26|28.74
+ATH|Athens|Greece|Athens International|37.94|23.94
+CAI|Cairo|Egypt|Cairo International|30.12|31.41
+TLV|Tel Aviv|Israel|Ben Gurion|32.01|34.89
+AMM|Amman|Jordan|Queen Alia International|31.72|35.99
+BEY|Beirut|Lebanon|Beirut Rafic Hariri International|33.82|35.49
+RUH|Riyadh|Saudi Arabia|King Khaled International|24.96|46.70
+JED|Jeddah|Saudi Arabia|King Abdulaziz International|21.68|39.16
+DXB|Dubai|UAE|Dubai International|25.25|55.36
+DOH|Doha|Qatar|Hamad International|25.27|51.61
+JNB|Johannesburg|South Africa|O.R. Tambo|-26.13|28.24
+CPT|Cape Town|South Africa|Cape Town International|-33.97|18.60
+LOS|Lagos|Nigeria|Murtala Muhammed|6.58|3.32
+ACC|Accra|Ghana|Kotoka|5.61|-0.17
+NBO|Nairobi|Kenya|Jomo Kenyatta|-1.32|36.93
+DEL|Delhi|India|Indira Gandhi|28.56|77.10
+BOM|Mumbai|India|Chhatrapati Shivaji|19.09|72.87
+SIN|Singapore|Singapore|Changi|1.36|103.99
+BKK|Bangkok|Thailand|Suvarnabhumi|13.69|100.75
+HKG|Hong Kong|Hong Kong|Hong Kong International|22.31|113.92
+NRT|Tokyo|Japan|Narita|35.77|140.39
+HND|Tokyo|Japan|Haneda|35.55|139.78
+ICN|Seoul|South Korea|Incheon|37.46|126.44
+PEK|Beijing|China|Capital International|40.08|116.58
+PVG|Shanghai|China|Pudong|31.14|121.81
+MNL|Manila|Philippines|Ninoy Aquino|14.51|121.02
+SYD|Sydney|Australia|Kingsford Smith|-33.94|151.18
+MEL|Melbourne|Australia|Tullamarine|-37.67|144.84
+AKL|Auckland|New Zealand|Auckland Airport|-37.01|174.79`.split('\n').map(l=>{const[c,city,co,n,la,lo]=l.split('|');return{c,city,co,n,la:+la,lo:+lo}});
+const MAJOR=new Set(AP.map(a=>a.c)),TOP=AP.slice(0,6);
+const byC=c=>AP.find(a=>a.c===c);
+fetch('airports.json').then(r=>r.json()).then(rows=>{const seen=new Set(AP.map(a=>a.c));rows.forEach(([c,city,co,n,la,lo])=>{if(!seen.has(c))AP.push({c:String(c),city:String(city),co:String(co),n:String(n),la:+la,lo:+lo})});$('apCount').textContent=AP.length.toLocaleString('en-US')}).catch(()=>{});
+const findAP=q=>{const k=q.trim().toLowerCase();if(!k)return TOP;
+ const sc=a=>{const c=a.c.toLowerCase(),ci=a.city.toLowerCase();let s=a.c.toLowerCase()===k?0:c.startsWith(k)&&k.length===3?1:ci.startsWith(k)?2:ci.includes(k)?3:a.co.toLowerCase().startsWith(k)?4:a.n.toLowerCase().includes(k)||a.co.toLowerCase().includes(k)||c.startsWith(k)?5:9;return s+(MAJOR.has(a.c)?0:0.5)};
+ const out=[];for(const a of AP){const s=sc(a);if(s<9)out.push([s,a])}
+ return out.sort((x,y)=>x[0]-y[0]).slice(0,7).map(x=>x[1])};
+const BANKS={chase:'Chase',amex:'Amex',citi:'Citi',cap1:'Capital One'};
+const PROG=[
+ {id:'vs',name:'Virgin Atlantic Flying Club',b:[10000,15000,30000,45000],tax:[40,210],banks:['chase','amex','citi','cap1']},
+ {id:'fb',name:'Air France/KLM Flying Blue',b:[12000,25000,35000,50000],tax:[50,190],banks:['chase','amex','citi','cap1']},
+ {id:'ac',name:'Air Canada Aeroplan',b:[12500,35000,45000,60000],tax:[30,85],banks:['chase','amex','cap1']},
+ {id:'ba',name:'British Airways Avios',b:[9000,20000,32500,50000],tax:[30,180],banks:['chase','amex','cap1']},
+ {id:'tk',name:'Turkish Miles&Smiles',b:[7500,22500,30000,45000],tax:[25,120],banks:['citi','cap1']},
+ {id:'ua',name:'United MileagePlus',b:[12500,30000,40000,55000],tax:[6,60],banks:['chase'],own:'ua'},
+ {id:'aa',name:'American AAdvantage',b:[10000,30000,40000,55000],tax:[6,6],banks:['citi'],own:'aa'},
+ {id:'dl',name:'Delta SkyMiles',b:[13000,38000,50000,70000],tax:[6,6],banks:['amex'],own:'dl'}
+];
+const PARTNERS=[['Virgin Atlantic','vs'],['Air France/KLM','fb'],['Air Canada Aeroplan','ac'],['British Airways','ba'],['Turkish','tk'],['United','ua'],['American','aa'],['Delta','dl']];
+const st={from:'MIA',to:'LHR',stops:'any',mode:'all'};
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const num=n=>Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lab=c=>{const a=byC(c);return a?a.city+' ('+a.c+')':c};
+
+/* airport pickers */
+function picker(side){
+ const inp=$(side),box=$(side+'List');let hits=[],hi=0;
+ inp.value=lab(st[side]);
+ const show=()=>{const k=inp.value.trim().toLowerCase();
+  hits=findAP(k);hi=0;
+  box.innerHTML=hits.length?hits.map((a,i)=>`<button type="button" data-i="${i}" class="${i===hi?'on':''}"><b>${a.c}</b><span>${esc(a.city)}, ${esc(a.co)}<small>${esc(a.n)}</small></span></button>`).join(''):'<div style="padding:12px;font-size:14px;color:#4a5b56">No airport found. Try a city or 3-letter code.</div>';
+  box.hidden=false};
+ const choose=a=>{st[side]=a.c;inp.value=lab(a.c);box.hidden=true};
+ inp.addEventListener('focus',()=>{inp.select();show()});
+ inp.addEventListener('input',show);
+ inp.addEventListener('keydown',e=>{if(box.hidden)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;[...box.children].forEach((b,i)=>b.classList.toggle('on',i===hi))}
+  else if(e.key==='Enter'&&hits[hi]){e.preventDefault();choose(hits[hi])}
+  else if(e.key==='Escape'){box.hidden=true}});
+ box.addEventListener('mousedown',e=>e.preventDefault());
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(hits[+b.dataset.i])});
+ inp.addEventListener('blur',()=>{box.hidden=true;inp.value=lab(st[side])});
+}
+picker('from');picker('to');
+
+/* date: today local, default +30 days */
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const now=new Date();$('date').min=ymd(now);
+if(!$('date').value){const d=new Date(now);d.setDate(d.getDate()+30);$('date').value=ymd(d)}
+
+/* chips and tabs */
+const chips=(el,opts,key)=>{el.innerHTML=opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${st[key]===v}">${t}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;chips(el,opts,key);run()}};
+chips($('stops'),[['any','Any'],['0','Nonstop'],['1','1 stop'],['2','2 stops']],'stops');
+chips($('mode'),[['all','All'],['cash','Cash'],['points','Points']],'mode');
+
+/* demo pricing */
+const dist=(a,b)=>{const r=Math.PI/180,R=3959,dl=(b.la-a.la)*r,dn=(b.lo-a.lo)*r;const h=Math.sin(dl/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const seed=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+const hrs=h=>Math.floor(h)+'h '+Math.round((h%1)*60)+'m';
+function search(){
+ const A=byC(st.from),B=byC(st.to);if(!A||!B||A===B)return null;
+ const d=dist(A,B),pax=+$('pax').value,cab=$('cabin').value,val=+$('val').value;
+ const rnd=seed(st.from+st.to+$('date').value+cab);
+ const cm={eco:1,prem:1.8,biz:4.2}[cab],pm={eco:1,prem:1.6,biz:2.6}[cab];
+ const base=(120+d*0.13)*cm*(0.88+rnd()*0.24);
+ const stopsOk=[d<8000,true,d>400];
+ const cash=[1,0.86,0.76].map((f,s)=>stopsOk[s]?{kind:'cash',stops:s,price:Math.round(base*f*(0.94+rnd()*0.12))*pax,dur:d/500+0.6+[0,2.6,5.6][s]}:null).filter(Boolean);
+ const cashBy=s=>{const c=cash.find(x=>x.stops===s)||cash[0];return c.price};
+ const band=d<1000?0:d<5000?1:d<8000?2:3,longh=d>2500?1:0;
+ const W={};['chase','amex','citi','cap1','aa','ua','dl'].forEach(k=>W[k]=Math.max(0,+$('w_'+k).value||0));
+ const pts=[];
+ PROG.forEach(p=>{if(rnd()<0.22)return;
+  let s=[0,1,2].filter(x=>stopsOk[x]);s=s[Math.floor(rnd()*s.length)];
+  const per=Math.round(p.b[band]*pm*(s===0?1:0.95)/500)*500,need=per*pax,tax=p.tax[longh]*(cab==='biz'?1.6:1)*pax;
+  let src=null;
+  if(p.own&&W[p.own]>=need)src={k:p.own,t:p.name+' miles'};
+  else{const bk=p.banks.filter(b=>W[b]>=need).sort((x,y)=>W[y]-W[x])[0];if(bk)src={k:bk,t:BANKS[bk],bank:true}}
+  const have=Math.max(p.own?W[p.own]:0,...p.banks.map(b=>W[b]));
+  const cpp=(cashBy(s)-tax)/need*100;
+  pts.push({kind:'points',prog:p,stops:s,need,tax,src,short:src?0:need-have,cpp,dur:d/500+0.6+[0,2.8,5.8][s]});
+ });
+ const all=[...cash.map(c=>({...c,tc:c.price})),...pts.map(p=>({...p,tc:p.tax+p.need*val/100}))].sort((a,b)=>a.tc-b.tc||a.stops-b.stops);
+ return{A,B,d,pax,val,cab,all,cashBy};
+}
+
+const stopTxt=s=>['Nonstop','1 stop','2 stops'][s];
+/* live prices from the Netlify function; falls back to demo */
+const SRC={aeroplan:['Air Canada Aeroplan',['chase','amex','cap1']],united:['United MileagePlus',['chase'],'ua'],american:['American AAdvantage',['citi'],'aa'],delta:['Delta SkyMiles',['amex'],'dl'],virginatlantic:['Virgin Atlantic Flying Club',['chase','amex','citi','cap1']],flyingblue:['Air France/KLM Flying Blue',['chase','amex','citi','cap1']],turkish:['Turkish Miles&Smiles',['citi','cap1']],emirates:['Emirates Skywards',['chase','amex','citi','cap1']],etihad:['Etihad Guest',['amex','citi','cap1']],singapore:['Singapore KrisFlyer',['chase','amex','citi','cap1']],lifemiles:['Avianca LifeMiles',['amex','citi','cap1']],qantas:['Qantas Frequent Flyer',['amex','citi','cap1']],aeromexico:['Aeromexico Rewards',['amex','cap1']],jetblue:['JetBlue TrueBlue',['chase','amex','citi']],qatar:['Qatar Privilege Club',['citi']],alaska:['Alaska Mileage Plan',[]]};
+const cache={};
+async function fetchLive(){
+ const q=new URLSearchParams({from:st.from,to:st.to,date:$('date').value,pax:$('pax').value,cabin:$('cabin').value});
+ const k=q.toString();if(k in cache)return cache[k];
+ try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  const res=await fetch('/.netlify/functions/search?'+k,{signal:ctl.signal});clearTimeout(t);
+  const j=res.ok?await res.json():null;return cache[k]=(j&&j.live)?j:null}catch(e){return cache[k]=null}
+}
+function liveSearch(j){
+ const A=byC(st.from),B=byC(st.to);if(!A||!B||A===B)return null;
+ const d=dist(A,B),pax=+$('pax').value,cab=$('cabin').value,val=+$('val').value;
+ const cash=(j.cash||[]).map(c=>({kind:'cash',stops:+c.stops,price:+c.price,airline:String(c.airline||''),cur:String(c.currency||'USD'),dur:(+c.durationMin||0)/60,tc:+c.price}));
+ const cashBy=s=>{const c=cash.find(x=>x.stops===s)||[...cash].sort((a,b)=>a.price-b.price)[0];return c?c.price:0};
+ const W={};['chase','amex','citi','cap1','aa','ua','dl'].forEach(k=>W[k]=Math.max(0,+$('w_'+k).value||0));
+ const pts=(j.awards||[]).map(a=>{const m=SRC[a.source]||[String(a.source),[]];const p={name:m[0],banks:m[1],own:m[2]};
+  const need=(+a.miles)*pax,tax=(+a.taxes||0)*pax,s=+a.stops;let src=null;
+  if(p.own&&W[p.own]>=need)src={k:p.own,t:p.name+' miles'};
+  else{const bk=p.banks.filter(b=>W[b]>=need).sort((x,y)=>W[y]-W[x])[0];if(bk)src={k:bk,t:BANKS[bk],bank:true}}
+  const have=Math.max(0,p.own?W[p.own]:0,...p.banks.map(b=>W[b]));
+  const cb=cashBy(s),cpp=cb?(cb-tax)/need*100:0;
+  return{kind:'points',prog:p,stops:s,need,tax,src,short:src?0:need-have,cpp,dur:(+a.durationMin||0)/60,tc:tax+need*val/100}});
+ const all=[...cash,...pts].sort((a,b)=>a.tc-b.tc||a.stops-b.stops);
+ return{A,B,d,pax,val,cab,all,cashBy,live:true,errors:j.errors||[]};
+}
+let runId=0;
+async function run(){
+ const id=++runId;
+ const j=await fetchLive();if(id!==runId)return;
+ draw(j?liveSearch(j):search());
+}
+function draw(r){
+ $('demo').textContent=r&&r.live?('Live prices from Duffel (cash) and Seats.aero (points). Seats can sell out, so check before you transfer points.'+(r.errors.length?' Some sources failed: '+r.errors.join(', ')+'.':'')):'Demo prices. They are made up from flight distance, not live fares. Live prices come once the cash and points data feeds are connected.';
+ if(!r){$('best').innerHTML='<p class="why">Pick two different airports to search.</p>';$('list').innerHTML='';$('count').textContent='';return}
+ const okStop=o=>st.stops==='any'||o.stops===+st.stops;
+ const pool=r.all.filter(o=>okStop(o)&&(o.kind==='cash'||o.src));
+ const b=pool[0];
+ const dt=new Date($('date').value+'T12:00:00');
+ const dtxt=isNaN(dt)?'':dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+ $('resTitle').textContent=`${r.A.city} to ${r.B.city}: your best deal`;
+ if(!b){$('best').innerHTML='<p class="why">No flights match these stops. Try "Any".</p>'}
+ else if(b.kind==='cash'){
+  const bestPts=r.all.filter(o=>o.kind==='points'&&okStop(o)&&o.src).sort((x,y)=>y.cpp-x.cpp)[0];const reach=r.all.filter(o=>o.kind==='points'&&okStop(o)&&!o.src&&o.tc<b.tc)[0];
+  $('best').innerHTML=`<span class="tag">Best deal · pay cash</span><h3>Pay ${money(b.price)} cash for the ${stopTxt(b.stops).toLowerCase()} flight</h3>
+  <div class="figs"><div><span>You pay</span><b>${money(b.price)}</b></div><div><span>Points used</span><b>0</b></div><div><span>Flight</span><b>${stopTxt(b.stops)}</b></div><div><span>Travel time</span><b>${hrs(b.dur)}</b></div></div>
+  <p class="why">${bestPts?`Points aren't worth it here. The best points option only gets ${bestPts.cpp.toFixed(1)}¢ per point. You value points at ${r.val}¢. Keep them for a better trip.`:'No points option fits your balances on this route.'}${reach?` With ${num(reach.short)} more points, ${esc(reach.prog.name)} would beat cash.`:''}</p>
+  <ol class="steps"><li>Book on the airline's own website.</li><li>Use a card that earns extra points on travel.</li></ol>`;
+ }else{
+  const save=r.cashBy(b.stops)-b.tax;
+  $('best').innerHTML=`<span class="tag">Best deal · use points</span><h3>Use ${num(b.need)} ${b.src.bank?esc(b.src.t)+' points':'miles'} on ${esc(b.prog.name)}</h3>
+  <div class="figs"><div><span>You pay</span><b>${money(b.tax)} taxes</b></div><div><span>You save</span><b>${money(save)}</b></div><div><span>Point value</span><b>${b.cpp.toFixed(1)}¢ each</b></div><div><span>Flight</span><b>${stopTxt(b.stops)} · ${hrs(b.dur)}</b></div></div>
+  <p class="why">Why: the ${stopTxt(b.stops).toLowerCase()} cash fare is ${money(r.cashBy(b.stops))}. Points cover ${money(save)} of it. That's ${b.cpp.toFixed(1)}¢ per point, above your ${r.val}¢ value. Its true cost is ${money(b.tc)}, the lowest of all ${r.all.length} options.</p>
+  <ol class="steps">${b.src.bank?`<li>Transfer ${num(b.need)} ${esc(b.src.t)} points to ${esc(b.prog.name)}. Find the saver seat first, because transfers can't be undone.</li>`:`<li>Log in to ${esc(b.prog.name)}. You already have the miles.</li>`}<li>Book the saver award for ${esc(dtxt)}.</li><li>Pay the ${money(b.tax)} taxes with your card.</li></ol>`;
+ }
+ const shown=r.all.filter(o=>okStop(o)&&(st.mode==='all'||o.kind===st.mode));
+ const max=Math.max(...shown.map(o=>o.tc),1);
+ $('count').textContent=`${shown.length} option${shown.length===1?'':'s'} · ${r.pax} traveler${r.pax>1?'s':''} · ${num(r.d)} miles · sorted by true cost`;
+ $('list').innerHTML=shown.length?shown.map(o=>{
+  const top=o===b?' top1':'';
+  if(o.kind==='cash')return`<div class="opt${top}"><div><h4>Cash fare${o.airline?' · '+esc(o.airline):''} · ${stopTxt(o.stops)}</h4><div class="sub">${r.A.c} → ${r.B.c}${o.dur?' · '+hrs(o.dur):''}</div></div><div class="pr">${money(o.price)}<small>cash</small></div><div class="meta"><span class="pill p-cash">Cash</span><span>True cost ${money(o.tc)}</span><span class="trueb" style="width:${Math.round(o.tc/max*160)}px" aria-hidden="true"></span></div></div>`;
+  const cls=o.cpp>=1.5?'p-good':o.cpp>=1.2?'p-ok':'p-cash';
+  const note=o.src?(o.src.bank?`Transfer from ${esc(o.src.t)}`:'You have these miles'):`<span class="warn">Need ${num(o.short)} more points</span>`;
+  return`<div class="opt${top}"><div><h4>${esc(o.prog.name)} · ${stopTxt(o.stops)}</h4><div class="sub">${r.A.c} → ${r.B.c}${o.dur?' · '+hrs(o.dur):''}</div></div><div class="pr">${num(o.need)} pts<small>+ ${money(o.tax)} taxes</small></div><div class="meta"><span class="pill ${cls}">${o.cpp.toFixed(1)}¢ per point</span><span>True cost ${money(o.tc)}</span><span class="trueb" style="width:${Math.round(o.tc/max*160)}px" aria-hidden="true"></span><span>${note}</span></div></div>`;
+ }).join(''):'<p style="color:var(--soft)">No options match these filters.</p>';
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();run();$('results').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+['date','pax','cabin','val'].forEach(i=>$(i).addEventListener('change',run));
+document.querySelectorAll('.wallet input').forEach(i=>i.addEventListener('input',run));
+
+/* calculator */
+function calc(){const c=+$('c_cash').value||0,p=+$('c_pts').value||0,t=+$('c_tax').value||0;
+ if(!p){$('c_out').textContent='–';$('c_say').textContent='Enter how many points it costs.';return}
+ const v=(c-t)/p*100;$('c_out').textContent=v.toFixed(2)+'¢';
+ $('c_say').textContent=v>=1.5?'Great value. Use points.':v>=1.2?'OK value. Use points if you have plenty.':'Poor value. Pay cash and keep your points.'}
+['c_cash','c_pts','c_tax'].forEach(i=>$(i).addEventListener('input',calc));calc();
+
+/* partner table */
+$('ptable').innerHTML='<thead><tr><th>Airline program</th>'+Object.values(BANKS).map(b=>`<th>${b}</th>`).join('')+'</tr></thead><tbody>'+
+ PARTNERS.map(([n,id])=>{const p=PROG.find(x=>x.id===id);return`<tr><td>${n}</td>`+Object.keys(BANKS).map(k=>p.banks.includes(k)?'<td class="y">Yes</td>':'<td class="n">No</td>').join('')+'</tr>'}).join('')+'</tbody>';
+
+run();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
